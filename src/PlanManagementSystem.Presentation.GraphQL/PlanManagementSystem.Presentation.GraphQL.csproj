@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PlanManagementSystem.Application\PlanManagementSystem.Application.csproj" />
+    <ProjectReference Include="..\PlanManagementSystem.Domain\PlanManagementSystem.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HotChocolate" Version="13.9.16" />
+    <PackageReference Include="HotChocolate.AspNetCore" Version="13.9.16" />
+    <PackageReference Include="HotChocolate.Subscriptions" Version="13.9.16" />
+    <PackageReference Include="HotChocolate.Subscriptions.InMemory" Version="13.9.16" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);CA1822</NoWarn>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PlanManagementSystem.Presentation.GraphQL\PlanManagementSystem.Presentation.GraphQL.csproj" />
+    <ProjectReference Include="..\PlanManagementSystem.Infrastructure\PlanManagementSystem.Infrastructure.csproj" />
+    <ProjectReference Include="..\PlanManagementSystem.Application\PlanManagementSystem.Application.csproj" />
+    <ProjectReference Include="..\PlanManagementSystem.Domain\PlanManagementSystem.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HotChocolate.AspNetCore" Version="13.9.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

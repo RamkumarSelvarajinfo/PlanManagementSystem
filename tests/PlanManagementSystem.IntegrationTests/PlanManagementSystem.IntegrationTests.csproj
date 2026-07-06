@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CA1707;CA2007;CA1001;CA1861</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="FluentAssertions" Version="6.12.1" />
+    <PackageReference Include="HotChocolate.Subscriptions" Version="13.9.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PlanManagementSystem.Api\PlanManagementSystem.Api.csproj" />
+    <ProjectReference Include="..\..\src\PlanManagementSystem.Presentation.GraphQL\PlanManagementSystem.Presentation.GraphQL.csproj" />
+    <ProjectReference Include="..\..\src\PlanManagementSystem.Infrastructure\PlanManagementSystem.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\PlanManagementSystem.Application\PlanManagementSystem.Application.csproj" />
+    <ProjectReference Include="..\..\src\PlanManagementSystem.Domain\PlanManagementSystem.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
