@@ -1,7 +1,5 @@
-using System.Runtime.CompilerServices;
-using HotChocolate;
+using HotChocolate.Execution;
 using HotChocolate.Subscriptions;
-using HotChocolate.Types;
 using PlanManagementSystem.Presentation.GraphQL.Schema.Payloads;
 using PlanManagementSystem.Presentation.GraphQL.Schema.Types;
 
@@ -9,77 +7,57 @@ namespace PlanManagementSystem.Presentation.GraphQL.Resolvers;
 
 public sealed class Subscription
 {
-    [Subscribe(MessageType = typeof(StepAddedEvent))]
-    public async IAsyncEnumerable<StepAddedEvent?> OnStepAdded(
+    [Subscribe(With = nameof(SubscribeOnStepAdded))]
+    public StepAddedEvent? OnStepAdded([EventMessage] StepAddedEvent message) => message;
+
+    public ValueTask<ISourceStream<StepAddedEvent>> SubscribeOnStepAdded(
         Guid planId,
         [Service] ITopicEventReceiver receiver,
-        [EnumeratorCancellation] CancellationToken cancellationToken)
-    {
-        var stream = await receiver.SubscribeAsync<StepAddedEvent>(
+        CancellationToken cancellationToken) =>
+        receiver.SubscribeAsync<StepAddedEvent>(
             TopicNames.StepAdded(planId),
             cancellationToken);
-        await foreach (var message in stream.ReadEventsAsync().WithCancellation(cancellationToken))
-        {
-            yield return message;
-        }
-    }
 
-    [Subscribe(MessageType = typeof(StepReorderedEvent))]
-    public async IAsyncEnumerable<StepReorderedEvent?> OnStepReordered(
+    [Subscribe(With = nameof(SubscribeOnStepReordered))]
+    public StepReorderedEvent? OnStepReordered([EventMessage] StepReorderedEvent message) => message;
+
+    public ValueTask<ISourceStream<StepReorderedEvent>> SubscribeOnStepReordered(
         Guid planId,
         [Service] ITopicEventReceiver receiver,
-        [EnumeratorCancellation] CancellationToken cancellationToken)
-    {
-        var stream = await receiver.SubscribeAsync<StepReorderedEvent>(
+        CancellationToken cancellationToken) =>
+        receiver.SubscribeAsync<StepReorderedEvent>(
             TopicNames.StepReordered(planId),
             cancellationToken);
-        await foreach (var message in stream.ReadEventsAsync().WithCancellation(cancellationToken))
-        {
-            yield return message;
-        }
-    }
 
-    [Subscribe(MessageType = typeof(StepEstimatedTimeUpdatedEvent))]
-    public async IAsyncEnumerable<StepEstimatedTimeUpdatedEvent?> OnStepEstimatedTimeUpdated(
+    [Subscribe(With = nameof(SubscribeOnStepEstimatedTimeUpdated))]
+    public StepEstimatedTimeUpdatedEvent? OnStepEstimatedTimeUpdated([EventMessage] StepEstimatedTimeUpdatedEvent message) => message;
+
+    public ValueTask<ISourceStream<StepEstimatedTimeUpdatedEvent>> SubscribeOnStepEstimatedTimeUpdated(
         Guid planId,
         [Service] ITopicEventReceiver receiver,
-        [EnumeratorCancellation] CancellationToken cancellationToken)
-    {
-        var stream = await receiver.SubscribeAsync<StepEstimatedTimeUpdatedEvent>(
+        CancellationToken cancellationToken) =>
+        receiver.SubscribeAsync<StepEstimatedTimeUpdatedEvent>(
             TopicNames.StepEstimatedTimeUpdated(planId),
             cancellationToken);
-        await foreach (var message in stream.ReadEventsAsync().WithCancellation(cancellationToken))
-        {
-            yield return message;
-        }
-    }
 
-    [Subscribe(MessageType = typeof(StepRemovedEvent))]
-    public async IAsyncEnumerable<StepRemovedEvent?> OnStepRemoved(
+    [Subscribe(With = nameof(SubscribeOnStepRemoved))]
+    public StepRemovedEvent? OnStepRemoved([EventMessage] StepRemovedEvent message) => message;
+
+    public ValueTask<ISourceStream<StepRemovedEvent>> SubscribeOnStepRemoved(
         Guid planId,
         [Service] ITopicEventReceiver receiver,
-        [EnumeratorCancellation] CancellationToken cancellationToken)
-    {
-        var stream = await receiver.SubscribeAsync<StepRemovedEvent>(
+        CancellationToken cancellationToken) =>
+        receiver.SubscribeAsync<StepRemovedEvent>(
             TopicNames.StepRemoved(planId),
             cancellationToken);
-        await foreach (var message in stream.ReadEventsAsync().WithCancellation(cancellationToken))
-        {
-            yield return message;
-        }
-    }
 
-    [Subscribe(MessageType = typeof(PlanView))]
-    public async IAsyncEnumerable<PlanView?> OnPlanCreated(
+    [Subscribe(With = nameof(SubscribeOnPlanCreated))]
+    public PlanView? OnPlanCreated([EventMessage] PlanView message) => message;
+
+    public ValueTask<ISourceStream<PlanView>> SubscribeOnPlanCreated(
         [Service] ITopicEventReceiver receiver,
-        [EnumeratorCancellation] CancellationToken cancellationToken)
-    {
-        var stream = await receiver.SubscribeAsync<PlanView>(TopicNames.PlanCreated, cancellationToken);
-        await foreach (var message in stream.ReadEventsAsync().WithCancellation(cancellationToken))
-        {
-            yield return message;
-        }
-    }
+        CancellationToken cancellationToken) =>
+        receiver.SubscribeAsync<PlanView>(TopicNames.PlanCreated, cancellationToken);
 }
 
 public static class TopicNames
